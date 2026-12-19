@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f3f1f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#110f15" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151918" media="(prefers-color-scheme: dark)">
 <title>MultiTool</title>
 <style>
-:root{--bg:#f3f1f5;--surface:#fff;--surface2:#ebe8f0;--line:#e1dde8;--text:#1d1a22;--muted:#7a7484;--accent:#c4685d;--on:#fff;--ok:#2f7a45;--okbg:rgba(47,122,69,.14);--danger:#c43d3d;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#110f15;--surface:#1b1820;--surface2:#272330;--line:#302b3a;--text:#f2eef6;--muted:#9d96a9;--accent:#e8a094;--on:#2b1511;--ok:#8fcf9b;--okbg:rgba(143,207,155,.16);--danger:#ff8a80}}
+:root{--bg:#f2f4f1;--surface:#fbfcfa;--surface2:#e9ede9;--line:#dde2dd;--text:#232826;--muted:#5f6a65;--accent:#3c6e68;--accent-soft:#dcebe7;--on:#fff;--ok:#3f7a52;--okbg:#e0eee4;--warn:#97671c;--danger:#a5483f;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#151918;--surface:#1d2321;--surface2:#262d2b;--line:#2f3835;--text:#e6ebe8;--muted:#97a39e;--accent:#86b5ac;--accent-soft:#25403b;--on:#0e1a18;--ok:#8cc79b;--okbg:#243a2c;--warn:#d9b26a;--danger:#e0897f}}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;background:var(--bg);color:var(--text);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;line-height:1.45}
 body.out #app{display:none}
 body:not(.out) #authScreen{display:none}
 #app{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -20,68 +20,73 @@ body:not(.out) #authScreen{display:none}
 .auth{width:100%;max-width:360px;padding:28px 22px;text-align:center}
 .auth input{margin-bottom:12px}
 .auth-msg{font-size:13px;color:var(--muted);min-height:18px;margin-bottom:10px}
-.header{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) 14px 10px;border-bottom:1px solid var(--line)}
+.header{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 14px) 18px 10px}
+.header>.head-side:first-child{display:none}
 .head-side{width:36px;flex-shrink:0}
-.head-mid{flex:1;min-width:0;text-align:center}
-.header h1{font-size:18px;font-weight:700;letter-spacing:-.4px}
+.head-mid{flex:1;min-width:0;text-align:left}
+.header h1{font-size:24px;font-weight:700;letter-spacing:-.3px}
 .status{font-size:12px;color:var(--muted);min-height:16px}
-.icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--surface2);color:var(--accent);cursor:pointer;border:none}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;border:1px solid var(--line)}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.container{flex:1;overflow-y:auto;padding:14px 16px 24px;max-width:600px;margin:0 auto;width:100%}
+.container{flex:1;overflow-y:auto;padding:8px 16px 28px;max-width:600px;margin:0 auto;width:100%}
 .tab{display:none;flex-direction:column;gap:14px}
 .tab.active{display:flex}
 #split-body{display:flex;flex-direction:column;gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px}
-.card h2{font-size:16px;font-weight:700;letter-spacing:-.2px;margin-bottom:12px}
-.card h2 small{font-weight:500;color:var(--muted);font-size:12px;margin-left:6px}
+.card{background:var(--surface);border-radius:14px;padding:18px}
+.card h2{font-size:15px;font-weight:600;margin-bottom:12px}
+.card h2 small{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+.h2row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.h2row h2{margin:0}
 .muted{color:var(--muted);font-size:13px}
-input,select,textarea{width:100%;background:var(--surface2);border:none;color:var(--text);padding:12px;border-radius:12px;font-size:16px;outline:none;font-family:inherit}
-input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--accent)}
+input,select,textarea{width:100%;background:var(--surface2);border:1px solid transparent;color:var(--text);padding:12px;border-radius:10px;font-size:16px;outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 input::placeholder,textarea::placeholder{color:var(--muted)}
 input[type=checkbox]{width:auto;accent-color:var(--accent)}
-.btn{display:block;width:100%;background:var(--accent);color:var(--on);border:none;padding:13px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--surface2);color:var(--text)}
-.btn.danger{background:var(--surface2);color:var(--danger)}
+.btn{display:block;width:100%;background:var(--accent);color:var(--on);border:1px solid var(--accent);padding:13px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer}
+.btn:active{opacity:.85}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn.danger{background:transparent;border-color:var(--line);color:var(--danger)}
+.linkbtn{background:none;border:none;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;padding:10px 0 0;display:block}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
 .chk{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{padding:8px 14px;border-radius:999px;background:var(--surface);color:var(--muted);border:1px solid var(--line);font-size:13px;white-space:nowrap;cursor:pointer;font-weight:600}
-.chip.active{background:var(--accent);color:var(--on);border-color:var(--accent)}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;margin:0 6px 6px 0}
+.chip{padding:8px 14px;border-radius:10px;background:transparent;color:var(--muted);border:1px solid var(--line);font-size:14px;white-space:nowrap;cursor:pointer;font-weight:500}
+.chip.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border-radius:8px;padding:6px 10px;font-size:14px;margin:0 6px 6px 0}
 .pill b{color:var(--muted);cursor:pointer;font-size:15px;line-height:1}
 .prow{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:6px;margin-bottom:6px}
 .prow input{padding:10px 8px}
-.pres{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface2);border-radius:12px;font-size:13px;font-weight:700;min-height:44px}
-.pres small{font-size:10px;color:var(--muted);font-weight:500}
+.pres{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface2);border-radius:10px;font-size:13px;font-weight:600;min-height:44px}
+.pres small{font-size:10px;color:var(--muted);font-weight:400}
 .pres.best{background:var(--okbg);color:var(--ok)}
 .pres.best small{color:var(--ok)}
 .split-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px}
 .split-row input{width:100px;padding:8px}
 .exp{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .exp:last-child{border-bottom:none}
+.exp.settled{opacity:.6}
 .exp-info{flex:1;min-width:0;font-size:14px;font-weight:600}
 .exp-meta{font-size:12px;color:var(--muted);font-weight:400;line-height:1.5;margin-top:2px}
-.exp-amt{font-weight:700;font-size:14px;white-space:nowrap}
-.mini{background:var(--surface2);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;color:var(--accent);font-size:14px}
+.exp-amt{font-weight:600;font-size:14px;white-space:nowrap}
+.mini{background:none;border:1px solid var(--line);width:34px;height:34px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:14px}
 .mini.del{color:var(--danger)}
 .bal{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:14px}
-.cur-head{font-size:13px;font-weight:700;color:var(--accent);margin:10px 0 2px}
+.cur-head{font-size:13px;font-weight:600;color:var(--accent);margin:10px 0 2px}
 .cur-head:first-child{margin-top:0}
-#scratchpad{height:42vh;min-height:220px;resize:none;background:transparent;padding:0;border-radius:0;box-shadow:none;line-height:1.5}
+#scratchpad{height:42vh;min-height:220px;resize:none;background:transparent;border:none;padding:0;border-radius:0;box-shadow:none;line-height:1.5}
 .brain-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:8px 0 12px}
-.brain-foot .urgent{color:var(--danger);font-weight:700}
-.nav{flex-shrink:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.nav-item{flex:1;background:none;border:none;color:var(--muted);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;cursor:pointer}
-.nav-item.active{color:var(--accent)}
-.modal{display:none;position:fixed;inset:0;background:rgba(10,8,14,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:1000;align-items:flex-end;justify-content:center}
+.brain-foot .urgent{color:var(--warn);font-weight:600}
+.nav{flex-shrink:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:0 6px env(safe-area-inset-bottom)}
+.nav-item{flex:1;background:none;border:none;border-top:2px solid transparent;color:var(--muted);font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;cursor:pointer}
+.nav-item.active{color:var(--accent);border-top-color:var(--accent);font-weight:600}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,24,22,.45);z-index:1000;align-items:flex-end;justify-content:center}
 .modal.active{display:flex}
-.sheet{background:var(--bg);border-radius:28px 28px 0 0;width:100%;max-width:600px;padding:18px 18px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:none;display:flex;flex-direction:column;gap:10px}
+.sheet{background:var(--bg);border-radius:18px 18px 0 0;width:100%;max-width:600px;padding:18px 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.sheet-head h2{font-size:22px;font-weight:700;letter-spacing:-.5px}
-.x{background:var(--surface2);border:none;color:var(--muted);font-size:22px;line-height:1;width:34px;height:34px;border-radius:50%;cursor:pointer}
+.sheet-head h2{font-size:20px;font-weight:700}
+.x{background:none;border:1px solid var(--line);color:var(--muted);font-size:20px;line-height:1;width:34px;height:34px;border-radius:10px;cursor:pointer}
 label.btn{text-align:center;cursor:pointer}
 </style>
 </head>
@@ -174,9 +179,9 @@ label.btn{text-align:center;cursor:pointer}
           <button class="btn" id="save-btn" style="margin-top:6px" onclick="saveExpense()">Save expense</button>
           <button class="btn ghost" id="cancel-btn" style="margin-top:8px;display:none" onclick="cancelEdit()">Cancel edit</button>
         </div>
-        <div class="card"><h2>Balances</h2><div id="split-balances"></div></div>
+        <div class="card"><h2>Balances</h2><div id="split-balances"></div><div id="settle-box"></div></div>
         <div class="card">
-          <h2>History</h2>
+          <div class="h2row"><h2>History</h2><label class="chk"><input type="checkbox" id="hide-settled" onchange="toggleHideSettled()"> Hide settled</label></div>
           <div id="split-history"></div>
           <div class="row2" style="margin-top:14px">
             <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
@@ -453,7 +458,7 @@ function saveExpense() {
   }
   const e = { description: desc, amount: amt, currency: $('split-cur').value, paidBy: $('split-paidBy').value, splitUsers: users, splitAmounts: amounts,
     date: editIdx !== null ? grp.expenses[editIdx].date : new Date().toISOString().split('T')[0] };
-  if (editIdx !== null) grp.expenses[editIdx] = e; else grp.expenses.unshift(e);
+  if (editIdx !== null) { const o = grp.expenses[editIdx]; if (o.settleId) { e.settleId = o.settleId; e.settledOn = o.settledOn; } grp.expenses[editIdx] = e; } else grp.expenses.unshift(e);
   cancelEdit(); updateSplitUI(); later('sync', saveSplit);
 }
 function editExpense(i) {
@@ -462,7 +467,7 @@ function editExpense(i) {
   $('split-equal').checked = e.splitAmounts.every(a => Math.abs(a - e.amount / e.splitUsers.length) < 0.01);
   renderSplitLogic({ users: e.splitUsers, amts: Object.fromEntries(e.splitUsers.map((u, k) => [u, e.splitAmounts[k]])) });
   $('form-title').innerText = 'Edit expense'; $('save-btn').innerText = 'Update expense'; $('cancel-btn').style.display = '';
-  $('split-form').scrollIntoView({ behavior: 'smooth' });
+  $('split-form').scrollIntoView({ block: 'start' });
 }
 function cancelEdit() {
   editIdx = null;
@@ -475,14 +480,16 @@ function deleteExpense(i) {
   if (editIdx !== null) cancelEdit();
   cur().expenses.splice(i, 1); updateSplitUI(); later('sync', saveSplit);
 }
+const isOpen = e => !e.settleId;
 function calcBalances() {
-  const grp = cur(), box = $('split-balances');
-  if (!grp) { box.innerHTML = 'No balances'; return; }
+  const grp = cur(), box = $('split-balances'), sbox = $('settle-box');
+  if (!grp) { box.innerHTML = ''; sbox.innerHTML = ''; return; }
+  const open = grp.expenses.filter(isOpen), hasSettled = grp.expenses.some(e => e.settleId);
   let html = '';
-  [...new Set(grp.expenses.map(e => e.currency))].forEach(c => {
+  [...new Set(open.map(e => e.currency))].forEach(c => {
     const net = {};
     grp.participants.forEach(p => net[p] = 0);
-    grp.expenses.filter(e => e.currency === c).forEach(e => {
+    open.filter(e => e.currency === c).forEach(e => {
       net[e.paidBy] = (net[e.paidBy] || 0) + e.amount;
       e.splitUsers.forEach((u, i) => net[u] = (net[u] || 0) - e.splitAmounts[i]);
     });
@@ -496,27 +503,48 @@ function calcBalances() {
     }));
     if (rows) html += `<div class="cur-head">${c} balances</div>${rows}`;
   });
-  box.innerHTML = html || '<span class="muted">No balances</span>';
+  box.innerHTML = html || `<span class="muted">${hasSettled && !open.length ? 'All settled up ✓' : 'No balances'}</span>`;
+  sbox.innerHTML = (open.length ? '<button class="btn" style="margin-top:14px" onclick="settleUp()">Settle up</button>' : '') +
+    (hasSettled ? '<button class="linkbtn" onclick="undoSettle()">Undo last settle</button>' : '');
 }
+function settleUp() {
+  const grp = cur(), todo = grp.expenses.filter(isOpen);
+  if (!todo.length) return;
+  if (!confirm('Mark all current balances as settled? Your history stays.')) return;
+  const id = Date.now(), d = new Date().toISOString().split('T')[0];
+  todo.forEach(e => { e.settleId = id; e.settledOn = d; });
+  updateSplitUI(); later('sync', saveSplit);
+}
+function undoSettle() {
+  const grp = cur(), ids = grp.expenses.filter(e => e.settleId).map(e => e.settleId);
+  if (!ids.length) return;
+  const last = Math.max(...ids);
+  if (!confirm('Undo the last settle? Those expenses count towards balances again.')) return;
+  grp.expenses.forEach(e => { if (e.settleId === last) { delete e.settleId; delete e.settledOn; } });
+  updateSplitUI(); later('sync', saveSplit);
+}
+function toggleHideSettled() { localStorage.setItem('mt_hide', $('hide-settled').checked ? '1' : '0'); renderSplitHistory(); }
 function renderSplitHistory() {
-  const grp = cur();
-  $('split-history').innerHTML = grp.expenses.map((e, i) => {
+  const grp = cur(), hide = $('hide-settled').checked;
+  const rows = grp.expenses.map((e, i) => {
+    if (hide && e.settleId) return '';
     const list = e.splitUsers.map((u, k) => {
       const custom = e.splitAmounts && Math.abs(e.splitAmounts[k] - e.amount / e.splitUsers.length) > 0.01;
       return esc(u) + (custom ? ` (${e.splitAmounts[k].toFixed(2)})` : '');
     }).join(', ');
-    return `<div class="exp"><div class="exp-info">${esc(e.description)}
-      <div class="exp-meta">${esc(e.date)} · ${esc(e.paidBy)} paid ${e.amount} ${e.currency}<br>Split: ${list}</div></div>
+    return `<div class="exp${e.settleId ? ' settled' : ''}"><div class="exp-info">${esc(e.description)}
+      <div class="exp-meta">${esc(e.date)} · ${esc(e.paidBy)} paid ${e.amount} ${e.currency}<br>Split: ${list}${e.settleId ? `<br>Settled ${esc(e.settledOn)}` : ''}</div></div>
       <div class="exp-amt">${e.amount} ${e.currency}</div>
       <button class="mini" aria-label="Edit" onclick="editExpense(${i})">✎</button><button class="mini del" aria-label="Delete" onclick="deleteExpense(${i})">✕</button></div>`;
-  }).join('') || '<span class="muted">No expenses yet</span>';
+  }).join('');
+  $('split-history').innerHTML = rows || `<span class="muted">${grp.expenses.length ? 'Nothing open. Settled items are hidden.' : 'No expenses yet'}</span>`;
 }
 function exportCSV() {
   const grp = cur();
   if (!grp || !grp.expenses.length) return alert('No expenses to export.');
   const now = new Date(), q = s => '"' + String(s).replace(/"/g, '""') + '"';
-  let csv = 'Generated: ' + now.toLocaleString() + '\n\nDate,Description,Amount,Currency,PaidBy,SplitDetails\n';
-  grp.expenses.forEach(e => csv += [q(e.date), q(e.description), e.amount, q(e.currency), q(e.paidBy), q(e.splitUsers.join('|'))].join(',') + '\n');
+  let csv = 'Generated: ' + now.toLocaleString() + '\n\nDate,Description,Amount,Currency,PaidBy,SplitDetails,Settled\n';
+  grp.expenses.forEach(e => csv += [q(e.date), q(e.description), e.amount, q(e.currency), q(e.paidBy), q(e.splitUsers.join('|')), q(e.settledOn || '')].join(',') + '\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
   a.download = `splitwise_${splitData.currentGroup}_${now.toISOString().split('T')[0]}.csv`;
@@ -528,6 +556,7 @@ function clearSplitHistory() {
 }
 
 // ---------- Init ----------
+$('hide-settled').checked = localStorage.getItem('mt_hide') === '1';
 buildRows('kgRows', 'kg');
 buildRows('pcRows', 'pc');
 switchTab('brain', 'Brain Dump', $('nav-brain'));
